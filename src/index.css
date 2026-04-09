@@ -1,0 +1,231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Lato:wght@300;400;700&display=swap');
+
+:root {
+  --rose-deep: #1a0010;
+  --rose-mid: #4a0028;
+  --rose-bright: #e11d48;
+  --rose-light: #fb7185;
+  --gold: #ffd700;
+  --gold-soft: #f4c430;
+  --cream: #fff8f0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--rose-deep);
+  color: var(--cream);
+  font-family: 'Lato', sans-serif;
+  cursor: default;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #1a0010; }
+::-webkit-scrollbar-thumb { background: #e11d48; border-radius: 3px; }
+
+/* Floating hearts */
+.heart-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  animation: rise var(--duration, 5s) ease-out var(--delay, 0s) forwards;
+  font-size: var(--size, 1.5rem);
+  left: var(--left, 50%);
+  bottom: -50px;
+  opacity: 0.8;
+}
+
+/* Glow text */
+.glow-text {
+  text-shadow:
+    0 0 10px rgba(251, 113, 133, 0.8),
+    0 0 20px rgba(251, 113, 133, 0.6),
+    0 0 40px rgba(225, 29, 72, 0.4);
+}
+
+.glow-gold {
+  text-shadow:
+    0 0 10px rgba(255, 215, 0, 0.8),
+    0 0 20px rgba(255, 215, 0, 0.5),
+    0 0 40px rgba(255, 215, 0, 0.3);
+}
+
+/* Shimmer button */
+.shimmer-btn {
+  background: linear-gradient(
+    90deg,
+    #e11d48 0%,
+    #fb7185 40%,
+    #ffd700 60%,
+    #fb7185 80%,
+    #e11d48 100%
+  );
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Petal fall */
+@keyframes petalFall {
+  0% {
+    transform: translateY(-10px) rotate(0deg) translateX(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(720deg) translateX(calc(var(--sway) * 1px));
+    opacity: 0;
+  }
+}
+
+.petal {
+  position: fixed;
+  top: -30px;
+  pointer-events: none;
+  z-index: 0;
+  animation: petalFall var(--fall-duration, 8s) linear var(--fall-delay, 0s) infinite;
+}
+
+/* Star twinkle */
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+  animation: twinkle var(--twinkle-duration, 2s) ease-in-out var(--twinkle-delay, 0s) infinite;
+}
+
+/* Typing cursor */
+.typing-cursor::after {
+  content: '|';
+  animation: blink 1s step-end infinite;
+  color: #fb7185;
+  font-weight: 300;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Ring glow */
+@keyframes ringPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 20px rgba(225, 29, 72, 0);
+  }
+}
+
+.ring-pulse {
+  animation: ringPulse 2s ease-in-out infinite;
+}
+
+/* Particle orbit */
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(60px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(60px) rotate(-360deg); }
+}
+
+.orbit-particle {
+  animation: orbit var(--orbit-duration, 4s) linear infinite;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin-top: -8px;
+  margin-left: -8px;
+}
+
+/* Page transition */
+.page-enter {
+  animation: fadeInScale 0.8s ease-out forwards;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Noise texture overlay */
+.noise::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.4;
+}
+
+/* Gradient border */
+.gradient-border {
+  position: relative;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(135deg, #e11d48, #ffd700, #fb7185, #e11d48);
+  border-radius: inherit;
+  z-index: -1;
+  animation: shimmer 3s linear infinite;
+  background-size: 200% auto;
+}
+
+/* Dance emoji container */
+@keyframes danceWiggle {
+  0% { transform: rotate(-20deg) scale(1.2) translateY(-5px); }
+  25% { transform: rotate(0deg) scale(1.4) translateY(-15px); }
+  50% { transform: rotate(20deg) scale(1.2) translateY(-5px); }
+  75% { transform: rotate(0deg) scale(1.4) translateY(-15px); }
+  100% { transform: rotate(-20deg) scale(1.2) translateY(-5px); }
+}
+
+.dance-emoji {
+  animation: danceWiggle 0.6s ease-in-out infinite;
+  display: inline-block;
+}
+
+/* Confetti */
+@keyframes confettiFall {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(calc(var(--spin) * 1deg)); opacity: 0.3; }
+}
+
+.confetti-piece {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  animation: confettiFall var(--cf-duration, 3s) linear var(--cf-delay, 0s) forwards;
+  z-index: 100;
+}
+
+/* Envelope animation */
+@keyframes envelopeOpen {
+  0% { transform: scaleY(1); }
+  50% { transform: scaleY(-1); }
+  100% { transform: scaleY(-1); }
+}
